@@ -19,6 +19,7 @@ assert.equal(rows.length,1); assert.equal(requests.filter(x=>x.includes('resend.
 globalThis.fetch = async (url) => String(url).includes('siteverify') ? Response.json({success:true,hostname:'sweforms.se'}) : new Response('down',{status:503});
 form.set('request_id',crypto.randomUUID());
 r = await worker.fetch(new Request(base,{method:'POST',headers:{Origin:origin,'Content-Type':'application/x-www-form-urlencoded'},body:form}),env);
-html = await r.text(); assert.equal(r.status,200); assert(html.includes('e-postutskicket har �nnu inte bekr�ftats')); assert.equal(rows.length,2);
+html = await r.text(); assert.equal(r.status,200); assert(html.includes('e-postutskicket har ännu inte bekräftats')); assert.equal(rows.length,2);
 console.log('Draft: missing configuration, cross-origin rejection, HTML escaping, dual notification attempts and no Stripe call passed with mocks.');
+
 
