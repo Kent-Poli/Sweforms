@@ -95,10 +95,40 @@ async function stripeWebhook(request, env) {
   return reply("OK");
 }
 
-async function ownerAuthenticated(env, context) {
-  if (!env.ACCESS_AUD || !env.OWNER_EMAIL || context.access?.aud !== env.ACCESS_AUD) return false;
-  const identity = await context.access.getIdentity();
-  return identity?.email?.toLowerCase() === env.OWNER_EMAIL.toLowerCase();
+function decodeBase64Url(value) {
+  if (!/^[A-Za-z0-9_-]+$/.test(value)) throw new Error("Invalid encoding");
+  return Uint8Array.from(atob(value.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+}
+
+async function ownerAuthenticated(request, env) {
+  // Only trust an explicitly configured Cloudflare Access team and application.
+  const issuer = env.ACCESS_TEAM_DOMAIN;
+  if (!/^https:\/\/[a-z0-9][a-z0-9-]*\.cloudflareaccess\.com$/.test(issuer || "") ||
+      !env.ACCESS_AUD || !env.OWNER_EMAIL) return false;
+  const token = request.headers.get("Cf-Access-Jwt-Assertion");
+  if (!token || token.length > 8192) return false;
+  try {
+    const parts = token.split(".");
+    if (parts.length !== 3) return false;
+    const [headerPart, claimsPart, signature] = parts;
+    const decoder = new TextDecoder();
+    const header = JSON.parse(decoder.decode(decodeBase64Url(headerPart)));
+    const claims = JSON.parse(decoder.decode(decodeBase64Url(claimsPart)));
+    const now = Math.floor(Date.now() / 1000);
+    if (header.alg !== "RS256" || typeof header.kid !== "string" ||
+        claims.iss !== issuer || !Array.isArray(claims.aud) || !claims.aud.includes(env.ACCESS_AUD) ||
+        !Number.isSafeInteger(claims.exp) || claims.exp <= now ||
+        (claims.nbf !== undefined && (!Number.isSafeInteger(claims.nbf) || claims.nbf > now)) ||
+        typeof claims.email !== "string" || claims.email.toLowerCase() !== env.OWNER_EMAIL.toLowerCase()) return false;
+    const response = await fetch(issuer + "/cdn-cgi/access/certs", {redirect: "error", signal: AbortSignal.timeout(5000)});
+    if (!response.ok) return false;
+    const jwks = await response.json();
+    const jwk = jwks.keys?.find(k => k.kid === header.kid && k.kty === "RSA" && (!k.alg || k.alg === "RS256"));
+    if (!jwk) return false;
+    const algorithm = {name: "RSASSA-PKCS1-v1_5", hash: "SHA-256"};
+    const key = await crypto.subtle.importKey("jwk", jwk, algorithm, false, ["verify"]);
+    return await crypto.subtle.verify(algorithm, key, decodeBase64Url(signature), encoder.encode(headerPart + "." + claimsPart));
+  } catch { return false; }
 }
 
 async function updateOrder(request, url, env) {
@@ -406,11 +436,11 @@ async function orderPage(url, env) {
 }
 
 export default {
-  async fetch(request, env, context) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     try {
       if (url.pathname === "/stripe-webhook") return await stripeWebhook(request, env);
-      if (!await ownerAuthenticated(env, context)) return reply("Inloggning krävs", 403);
+      if (!await ownerAuthenticated(request, env)) return reply("Inloggning krävs", 403);
       if (url.pathname === "/lager" && ["GET","POST"].includes(request.method)) return await inventory(request, env);
       if (url.pathname === "/" && request.method === "GET") return await orderPage(url, env);
       if (url.pathname === "/testkop" && request.method === "GET") return testCheckout();
