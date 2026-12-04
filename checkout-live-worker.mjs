@@ -214,7 +214,7 @@ async function sendOrderEmails(env, sessionId) {
   const outcomes = await Promise.allSettled([customerEmail ? send(customerEmail, "customer", "Orderbekräftelse från SweForms",
     "Tack för din beställning hos SweForms!\n\n" +
     lines + "\nTotalt: " + total + (addressLines ? "\n\nLeveransadress:\n" + addressLines : "") +
-    "\n\nFrågor? Kontakta oss via sweforms.se.\n\nSweForms") : Promise.reject(new Error("Customer email missing")),
+    "\n\nÅngra ditt köp:\nhttps://sweforms-angra-kop.kent-poli.workers.dev/studio/angra-kop/\n\nFrågor? Kontakta oss via sweforms.se.\n\nSweForms") : Promise.reject(new Error("Customer email missing")),
   send(env.OWNER_EMAIL, "owner", "Ny beställning hos SweForms",
     "En beställning har betalats.\n\n" + lines + "\nTotalt: " + total +
     (customerEmail ? "\n\nKundens e-post: " + customerEmail : "\n\nKundens e-post saknas.") +
