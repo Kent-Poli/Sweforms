@@ -122,6 +122,73 @@ async function updateOrder(request, url, env) {
   return reply(null, 303, { Location: result.meta.changes ? "/" : "/?status=changed" });
 }
 
+const carriers = ["postnord.se", "postnord.com", "dhl.com", "dhl.de", "dhlparcel.se", "dhlpaket.se"];
+
+function trackingLink(value) {
+  if (typeof value !== "string" || value.length > 500 || /[\s\u0000-\u001f]/.test(value.trim())) return null;
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol !== "https:" || url.port || url.username || url.password) return null;
+    return carriers.some(domain => url.hostname === domain || url.hostname.endsWith("." + domain)) ? url.href : null;
+  } catch { return null; }
+}
+
+function trackingResult(value) { return reply(null, 303, { Location: "/?sparning=" + value }); }
+
+async function sendTracking(request, url, env) {
+  if (env.TRACKING_EMAIL_ENABLED !== "1" || !["test","live"].includes(env.STRIPE_MODE)) return reply("Spårningsmejl är avstängt", 503);
+  if (request.headers.get("Origin") !== url.origin) return reply("Otillåten begäran", 403);
+  if (request.headers.get("Content-Type")?.split(";")[0] !== "application/x-www-form-urlencoded") return reply("Ogiltigt formulär", 415);
+  const fields = await request.formData();
+  const id = Number(fields.get("id"));
+  const link = trackingLink(fields.get("lank"));
+  if (!Number.isSafeInteger(id) || id < 1 || !link) return trackingResult("ogiltig");
+  if (!env.RESEND_API_KEY || !env.OWNER_EMAIL) return trackingResult("ej-konfigurerad");
+  const order = await env.DB.prepare(`
+    SELECT o.session_id, d.customer_email FROM orders o
+    LEFT JOIN order_details d ON d.session_id=o.session_id
+    WHERE o.id=? AND o.status='shipped'
+      AND NOT EXISTS (SELECT 1 FROM archived_test_orders a WHERE a.order_id=o.id)
+  `).bind(id).first();
+  const test = env.STRIPE_MODE === "test";
+  if (!order || !orderIdPattern.test(order.session_id) || !order.session_id.startsWith(test ? "cs_test_" : "cs_live_")) return trackingResult("ej-skickad");
+  const to = test ? env.OWNER_EMAIL : order.customer_email;
+  if (!/^[^\s,@;<>]+@[^\s,@;<>]+\.[^\s,@;<>]+$/.test(to || "")) return trackingResult("saknar-adress");
+  const subject = (test ? "TEST: " : "") + "Din beställning från SweForms är på väg";
+  const message = (test ? "Detta är ett test. Inget paket har skickats.\n\n" : "") +
+    "Hej!\n\nDin beställning från SweForms har skickats.\n\nSpåra ditt paket: " + link +
+    "\n\nHälsningar\nSweForms";
+  const body = JSON.stringify({from:"SweForms <order@mail.sweforms.se>",to:[to],subject,text:message});
+  const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(body))),
+    x => x.toString(16).padStart(2, "0")).join("");
+  const now = Math.floor(Date.now() / 1000);
+  await env.DB.prepare(`
+    INSERT INTO tracking_deliveries(session_id,tracking_url,payload_hash,created_at)
+    SELECT session_id,?,?,? FROM orders WHERE id=? AND status='shipped'
+    ON CONFLICT(session_id) DO NOTHING
+  `).bind(link,hash,now,id).run();
+  const record = await env.DB.prepare("SELECT tracking_url,payload_hash,created_at,accepted_at FROM tracking_deliveries WHERE session_id=?")
+    .bind(order.session_id).first();
+  if (!record) return trackingResult("ej-skickad");
+  if (record.accepted_at) return trackingResult("redan-skickat");
+  // Use the same payload and provider idempotency key on retry, only within its validity window.
+  if (record.payload_hash !== hash || now-record.created_at >= 23*3600) return trackingResult("kontroll");
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method:"POST",
+      headers:{Authorization:"Bearer " + env.RESEND_API_KEY,"Content-Type":"application/json",
+        "Idempotency-Key":"sweforms-tracking-" + order.session_id},
+      body, signal:AbortSignal.timeout(8000)
+    });
+    if (!response.ok) return trackingResult("mejlfel");
+    const result = await response.json();
+    if (typeof result.id !== "string" || !result.id) return trackingResult("mejlfel");
+    await env.DB.prepare("UPDATE tracking_deliveries SET accepted_at=?, provider_id=? WHERE session_id=? AND accepted_at IS NULL")
+      .bind(now,result.id,order.session_id).run();
+    return trackingResult("skickat");
+  } catch { return trackingResult("mejlfel"); }
+}
+
 async function createTestOrder(request, url, env) {
   if (request.headers.get("Origin") !== url.origin) return reply("Otillåten begäran", 403);
   if (request.headers.get("Content-Type")?.split(";")[0] !== "application/x-www-form-urlencoded") {
@@ -214,7 +281,7 @@ async function inventory(request, env) {
   return reply(`<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Lager | SweForms</title><style>body{font:16px system-ui;max-width:600px;margin:40px auto;padding:0 20px}form{margin:24px 0}button,input{padding:10px;font:inherit}</style><a href="/">← Beställningar</a><h1>Lager</h1><p>Ange hur många färdiga exemplar som finns. Spara 0 när lagret är slut.</p>${rows}</html>`,200,{"Content-Type":"text/html; charset=utf-8"});
 }
 
-function orderCard(order, column) {
+function orderCard(order, column, env) {
   const isTrial = order.session_id.startsWith("trial_");
   const stripeMode = order.session_id.startsWith("cs_test_") ? "/test" : "";
   const paymentLink = paymentIdPattern.test(order.payment_id)
@@ -236,6 +303,15 @@ function orderCard(order, column) {
       <input type="hidden" name="from" value="${column.status}">
       ${buttons}
     </form>
+    ${order.tracking_accepted ? "<p>Spårningsmejl lämnat till e-posttjänsten.</p>" : ""}
+    ${env.TRACKING_EMAIL_ENABLED === "1" && column.status === "shipped" && !order.tracking_accepted &&
+       ["test","live"].includes(env.STRIPE_MODE) && order.session_id.startsWith("cs_" + env.STRIPE_MODE + "_") ? `<form action="/sparningsmejl" method="post">
+      <input type="hidden" name="id" value="${order.id}">
+      <label>Spårningslänk från PostNord eller DHL
+        <input type="url" name="lank" required maxlength="500" inputmode="url" value="${escapeHtml(order.tracking_url || "")}" placeholder="https://...">
+      </label>
+      <button type="submit">${env.STRIPE_MODE === "test" ? "Skicka spårningstest till mig" : "Skicka spårningsmejl till kunden"}</button>
+    </form>` : ""}
   </li>`;
 }
 
@@ -250,8 +326,22 @@ async function orderPage(url, env) {
   };
   const testResult = url.searchParams.get("test");
   const testMessage = Object.hasOwn(testMessages, testResult) ? testMessages[testResult] : "";
+  const trackingMessages = {
+    "ogiltig": "Ange en giltig HTTPS-spårningslänk från PostNord eller DHL.",
+    "ej-konfigurerad": "Spårningsmejl är inte anslutet ännu.",
+    "ej-skickad": "Ordern måste vara skickad och höra till rätt Stripe-miljö.",
+    "saknar-adress": "Ordern saknar en giltig e-postadress.",
+    "redan-skickat": "Spårningsmejlet har redan lämnats till e-posttjänsten.",
+    "kontroll": "Utskicket behöver kontrolleras hos e-posttjänsten innan du skickar igen.",
+    "mejlfel": "Utskicket kunde inte bekräftas. Kontrollera e-posttjänsten eller prova samma länk igen.",
+    "skickat": "Spårningsmejlet har lämnats till e-posttjänsten."
+  };
+  const trackingMessage = trackingMessages[url.searchParams.get("sparning")];
+  const trackingColumns = env.TRACKING_EMAIL_ENABLED === "1" ?
+    `, (SELECT tracking_url FROM tracking_deliveries t WHERE t.session_id=orders.session_id) AS tracking_url,
+       (SELECT accepted_at FROM tracking_deliveries t WHERE t.session_id=orders.session_id) AS tracking_accepted` : "";
   const { results } = await env.DB.prepare(`
-    SELECT id, session_id, payment_id, paid_at, status, (SELECT customer_email FROM order_details d WHERE d.session_id=orders.session_id) AS customer_email, (SELECT shipping_address FROM order_details d WHERE d.session_id=orders.session_id) AS shipping_address, (SELECT items FROM order_details d WHERE d.session_id=orders.session_id) AS items, (SELECT total FROM order_details d WHERE d.session_id=orders.session_id) AS total FROM orders
+    SELECT id, session_id, payment_id, paid_at, status, (SELECT customer_email FROM order_details d WHERE d.session_id=orders.session_id) AS customer_email, (SELECT shipping_address FROM order_details d WHERE d.session_id=orders.session_id) AS shipping_address, (SELECT items FROM order_details d WHERE d.session_id=orders.session_id) AS items, (SELECT total FROM order_details d WHERE d.session_id=orders.session_id) AS total${trackingColumns} FROM orders
     WHERE id NOT IN (SELECT order_id FROM archived_test_orders)
       AND (status IN ('new', 'packed') OR id IN (
         SELECT id FROM orders WHERE status = 'shipped'
@@ -265,7 +355,7 @@ async function orderPage(url, env) {
   const board = columns.map(column => {
     const orders = results.filter(order => order.status === column.status);
     const content = orders.length
-      ? `<ul>${orders.map(order => orderCard(order, column)).join("")}</ul>`
+      ? `<ul>${orders.map(order => orderCard(order, column, env)).join("")}</ul>`
       : "<p>Inga beställningar.</p>";
     return `<section><h2>${column.label} <small>${orders.length}</small></h2>
       ${column.status === "shipped" && orders.length === 50 ? "<p>Visar de 50 senast skickade.</p>" : ""}
@@ -308,6 +398,7 @@ async function orderPage(url, env) {
     ? '<p class="notice">Försäljningen är ännu inte öppen.</p>'
     : env.STRIPE_MODE === "test" ? '<p class="notice">Stripe är i testläge.</p>' : ""}
   ${url.searchParams.get("status") === "changed" ? '<p class="notice" role="status">Orderns status har redan ändrats. Kontrollera listan och försök igen.</p>' : ""}
+  ${typeof trackingMessage === "string" ? `<p class="notice" role="status">${trackingMessage}</p>` : ""}
   <div class="board">${board}</div>
   ${hasVisibleTestOrders ? '<form action="/arkivera-testordrar" method="post"><button class="secondary">Arkivera testordrar</button></form>' : ""}
   ${archived.count ? `<form action="/aterstall-testordrar" method="post"><button class="secondary">Visa arkiverade testordrar (${archived.count})</button></form>` : ""}
@@ -328,6 +419,7 @@ export default {
           ["/arkivera-testordrar", "/aterstall-testordrar"].includes(url.pathname)) {
         return await manageTestArchive(request, url, env);
       }
+      if (url.pathname === "/sparningsmejl" && request.method === "POST") return await sendTracking(request, url, env);
       if (url.pathname === "/status" && request.method === "POST") return await updateOrder(request, url, env);
       return reply("Sidan hittades inte", 404);
     } catch {
