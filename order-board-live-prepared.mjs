@@ -120,7 +120,7 @@ async function ownerAuthenticated(request, env) {
         !Number.isSafeInteger(claims.exp) || claims.exp <= now ||
         (claims.nbf !== undefined && (!Number.isSafeInteger(claims.nbf) || claims.nbf > now)) ||
         typeof claims.email !== "string" || claims.email.toLowerCase() !== env.OWNER_EMAIL.toLowerCase()) return false;
-    const response = await fetch(issuer + "/cdn-cgi/access/certs", {redirect: "error", signal: AbortSignal.timeout(5000)});
+    const response = await fetch(issuer + "/cdn-cgi/access/certs", {redirect: "manual", signal: AbortSignal.timeout(5000)});
     if (!response.ok) return false;
     const jwks = await response.json();
     const jwk = jwks.keys?.find(k => k.kid === header.kid && k.kty === "RSA" && (!k.alg || k.alg === "RS256"));
@@ -208,7 +208,7 @@ async function sendTracking(request, url, env) {
       method:"POST",
       headers:{Authorization:"Bearer " + env.RESEND_API_KEY,"Content-Type":"application/json",
         "Idempotency-Key":"sweforms-tracking-" + order.session_id},
-      body, signal:AbortSignal.timeout(8000)
+      body, redirect:"manual", signal:AbortSignal.timeout(8000)
     });
     if (!response.ok) return trackingResult("mejlfel");
     const result = await response.json();
