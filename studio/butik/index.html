@@ -37,6 +37,13 @@
   <link rel="stylesheet" href="/varukorg.css?v=butik-2">
   <script defer src="/varukorg.js?v=live-20261125b"></script>
   <link rel="stylesheet" href="/butik.css?v=trygghet-1">
+  <style>
+    @media (max-width: 720px) {
+      .shop-home-hero-photo { min-height: 0; }
+      .shop-home-hero-photo picture { display: block; }
+      .shop-home-hero-photo img { display: block; position: static; width: 100%; height: auto; }
+    }
+  </style>
 </head>
 <body class="shop-page">
   <a class="skip" href="#main">Hoppa till innehållet</a>
@@ -74,7 +81,10 @@
           <a class="button" href="#produkter">Se våra lampskärmar <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="shop-home-hero-photo">
-          <img src="../../images/midvinternatt-foto-vinkel.jpg" width="1152" height="1536" alt="Tänd Midvinternatt-lampskärm sedd snett framifrån" style="object-position: center 42%" fetchpriority="high">
+          <picture>
+            <source media="(max-width: 720px)" srcset="../../images/midvinternatt-foto-helbild.jpg">
+            <img src="../../images/midvinternatt-foto-vinkel.jpg" width="1152" height="1536" alt="Tänd Midvinternatt-lampskärm på en mässingsfärgad lampfot" style="object-position: center 42%" fetchpriority="high">
+          </picture>
         </figure>
       </div>
     </section>

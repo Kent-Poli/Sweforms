@@ -52,7 +52,16 @@
   <link rel="stylesheet" href="/varukorg.css?v=butik-2">
   <script defer src="/varukorg.js?v=live-20261125b"></script>
   <link rel="stylesheet" href="/butik.css?v=trygghet-1">
-  <style>.product-gallery-main img[src$="midvinternatt-ljus-studio.png"] { object-fit: contain; }</style>
+  <style>
+    .product-gallery-main img { aspect-ratio: 4 / 5; }
+    .product-gallery-main img[src$="midvinternatt-ljus-studio.png"] { object-fit: contain; }
+    @media (max-width: 720px) {
+      .product-gallery-main img[src$="midvinternatt-foto-helbild.jpg"] {
+        aspect-ratio: 3 / 4;
+        object-fit: contain;
+      }
+    }
+  </style>
 </head>
 <body class="shop-page">
   <a class="skip" href="#main">Hoppa till innehållet</a>
@@ -92,7 +101,7 @@
       <div class="product-gallery" aria-label="Produktbilder">
         <figure class="product-gallery-main">
           <img src="../../../images/midvinternatt-foto-helbild.jpg" width="1152" height="1536"
-            alt="Tänd Midvinternatt-lampskärm på en mässingsfärgad lampfot vid ett fönster" fetchpriority="high" style="aspect-ratio:4/5">
+            alt="Tänd Midvinternatt-lampskärm på en mässingsfärgad lampfot vid ett fönster" fetchpriority="high">
           <figcaption aria-live="polite">Tänd – hela lampan</figcaption>
         </figure>
         <div class="product-gallery-thumbnails">
