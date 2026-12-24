@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Målare i Västerås & Mälardalen | SweForms</title>
-  <meta name="description" content="Målare med utgångspunkt i Västerås och uppdrag i Mälardalen. Invändig målning, fasadmålning och rödfärgning för privatpersoner, fastighetsägare och företag." />
+  <title>Målare i Västerås och Mälardalen | Förfrågan · SweForms</title>
+  <meta name="description" content="Utbildad målare med bas i Västerås. Fråga SweForms om invändig målning av väggar, tak och snickerier i Mälardalen. Ring eller mejla bilder för offert." />
   <meta name="robots" content="index,follow" />
   <meta name="theme-color" content="#0b0b0d" />
   <link rel="canonical" href="https://sweforms.se/maleri/" />
@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=roboto-1" />
-  <meta property="og:title" content="Målare i Västerås & Mälardalen | SweForms" />
-  <meta property="og:description" content="Måleri i Västerås med fokus på noggrant förarbete, tydlig kommunikation och ett hållbart slutresultat." />
+  <meta property="og:title" content="Målare i Västerås och Mälardalen | Förfrågan · SweForms" />
+  <meta property="og:description" content="Utbildad målare med bas i Västerås. Fråga SweForms om invändig målning av väggar, tak och snickerier i Mälardalen. Ring eller mejla bilder för offert." />
   <meta property="og:url" content="https://sweforms.se/maleri/" />
   <meta property="og:site_name" content="SweForms" />
   <meta property="og:type" content="website" />
@@ -32,15 +32,30 @@
       },
       {
         "@type":"Service",
-        "name":"Måleri i Västerås",
-        "serviceType":"Invändig målning, fasadmålning och rödfärgning",
+        "name":"Måleri i Västerås och Mälardalen",
+        "serviceType":"Invändig målning",
         "provider":{"@type":"Organization","name":"SweForms","url":"https://sweforms.se/"},
-        "areaServed":{"@type":"City","name":"Västerås"},
+        "areaServed":[{"@type":"City","name":"Västerås"},{"@type":"Place","name":"Mälardalen"}],
         "url":"https://sweforms.se/maleri/"
       }
     ]
   }
   </script>
+  <style>
+    .paint-hero{padding-block:clamp(28px,6vw,78px)}
+    .paint-hero .copy-card{align-self:center}
+    .paint-links{line-height:1.55;font-size:.98rem}
+    .paint-links a,.paint-more a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+    .paint-contact{scroll-margin-top:100px}
+    .paint-contact .bullets{padding-inline-start:1.3rem}
+    .paint-figure{margin:0;align-self:start;min-width:0}
+    .paint-figure img{display:block;width:100%;height:auto;border-radius:20px}
+    .paint-figure figcaption{font-size:.875rem;opacity:.82;margin-top:.45rem}
+    .paint-more{margin-top:1.35rem}
+    .paint-wrap .buttons a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+    .paint-wrap a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    @media(max-width:680px){.paint-hero .paint-figure{display:none}.paint-wrap .buttons{gap:.65rem}.paint-wrap .buttons a{width:100%}}
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -51,100 +66,77 @@
       <a href="../bygg/" class="active">Bygg</a>
       <a href="../form/">Form</a>
       <a href="../om.html">Om</a>
-      <a href="../offert.html" class="cta">Kontakt</a>
+      <a href="#kontakt" class="cta">Fråga om måleri</a>
     </nav>
   </div>
 </header>
-<main>
-<section class="hero">
-  <div class="container grid grid-2">
-    <article class="copy-card reveal">
-      <span class="eyebrow">Måleri i Västerås & Mälardalen</span>
-      <h1>Målare i Västerås & Mälardalen för hem, fastighet och företag.</h1>
-      <p class="lead">Invändig målning, fasadmålning och rödfärgning med fokus på underarbetet som faktiskt avgör hur slutresultatet blir.</p>
-      <p>Du får direkt kontakt, en tydlig bild av vad som ska göras och ett upplägg som anpassas efter ytan, miljön och projektets omfattning. SweForms utgår från Västerås och tar måleriuppdrag i Mälardalen.</p>
-      <div class="badges">
-        <span class="badge">Västerås & Mälardalen</span>
-        <span class="badge">Privat & företag</span>
-        <span class="badge">F-skatt</span>
+<main class="paint-wrap">
+  <section class="hero paint-hero" aria-labelledby="maleri-rubrik">
+    <div class="container grid grid-2">
+      <article class="copy-card">
+        <p class="eyebrow">SweForms Bygg · Måleri</p>
+        <h1 id="maleri-rubrik">Målare i Västerås och Mälardalen</h1>
+        <p class="lead">Behöver du måla om hemma eller fräscha upp en lokal? Jag hjälper till med invändig målning av väggar, tak och snickerier. Det kan vara ett enstaka rum eller flera ytor.</p>
+        <p>Jag heter Kent Poli, är utbildad målare och utgår från Västerås. Jag tar förfrågningar från privatpersoner, fastighetsägare och företag i Mälardalen. Omfattning och start bestämmer vi tillsammans.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#kontakt">Be om offert</a>
+          <a class="btn btn-secondary" href="tel:+46738224040">Ring 073-822 40 40</a>
+        </div>
+      </article>
+      <figure class="paint-figure">
+        <img src="../images/maleri-room.png" alt="Ljust rum med släta målade väggar" decoding="async">
+        <figcaption>Illustrationsbild</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="tjanster-rubrik">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Måleritjänster</p><h2 id="tjanster-rubrik">Vad behöver målas?</h2></div></div>
+      <div class="grid grid-3">
+        <article class="card"><h3>Väggar och tak</h3><p>Ommålning när ett rum behöver ny kulör eller när väggar och tak blivit slitna. Berätta om taket också ska målas, så blir omfattningen tydlig från början.</p></article>
+        <article class="card"><h3>Lister och snickerier</h3><p>Fråga om målning av exempelvis lister, karmar och andra målade snickerier. Underlagets skick avgör vilket förarbete som behövs.</p></article>
+        <article class="card"><h3>Spackling och förarbete</h3><p>Små hål och skarvar bedöms innan målning. Täckning, slipning och grundning anpassas efter ytorna och den finish du vill ha.</p></article>
       </div>
-      <div class="buttons">
-        <a class="btn btn-primary" href="../offert.html">Be om offert</a>
-        <a class="btn btn-secondary" href="tel:+46738224040">073-822 40 40</a>
-      </div>
-    </article>
-    <div class="image-card reveal">
-      <img src="../images/maleri-room.png" alt="Pågående måleriarbete i Västerås" />
-      <div class="overlay"></div>
+      <p class="paint-more">Läs också om <a href="inomhusmalning-vasteras/">invändig målning</a>, <a href="fasadmalning-vasteras/">fasadmålning</a> och <a href="rodfargning-vasteras/">rödfärgning</a>.</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="container">
-    <div class="section-head reveal">
-      <div><span class="eyebrow">Måleritjänster</span><h2>En egen sida för varje typ av måleri.</h2></div>
-      <p>Det gör det enklare både för dig och för sökmotorer att förstå exakt vilken hjälp som finns.</p>
-    </div>
-    <div class="grid grid-3">
-      <article class="card service reveal">
-        <h3>Invändig målning i Västerås</h3>
-        <p>Väggar, tak och målade ytor där förarbete, täckning och finish behöver bli rätt.</p>
-        <div class="buttons"><a class="btn btn-primary" href="inomhusmalning-vasteras/">Läs om invändig målning</a></div>
+  <section aria-labelledby="kontakt">
+    <div class="container split">
+      <article class="text paint-contact">
+        <p class="eyebrow">Offertförfrågan</p>
+        <h2 id="kontakt">Skicka en kort beskrivning</h2>
+        <p>Du behöver inte ha bestämt färg eller ha exakta mått. Det här hjälper mig att bedöma jobbet:</p>
+        <ul class="bullets">
+          <li>Ort eller postnummer.</li>
+          <li>Antal rum och vilka ytor som ska målas.</li>
+          <li>Ungefärliga mått och gärna två eller tre bilder på ytorna.</li>
+          <li>När du vill få jobbet gjort.</li>
+        </ul>
+        <div class="buttons">
+          <a class="btn btn-primary" href="mailto:kontakt@sweforms.se?subject=M%C3%A5lerif%C3%B6rfr%C3%A5gan&amp;body=Hej%20Kent%2C%0A%0AJag%20vill%20g%C3%A4rna%20fr%C3%A5ga%20om%20ett%20m%C3%A5lerijobb.%0A%0AOrt%2Fpostnummer%3A%20%0ARum%20och%20ytor%20som%20ska%20m%C3%A5las%3A%20%0AUngef%C3%A4rliga%20m%C3%A5tt%3A%20%0A%C3%96nskad%20tid%3A%20%0ATelefon%20(valfritt)%3A%20%0A%0AJag%20bifogar%20g%C3%A4rna%20bilder.%0A">Öppna mejlutkast</a>
+          <a class="btn btn-secondary" href="tel:+46738224040">Ring 073-822 40 40</a>
+        </div>
+        <p class="paint-links">Du skickar själv från din mejlapp. Om knappen inte öppnas kan du mejla direkt till <a href="mailto:kontakt@sweforms.se">kontakt@sweforms.se</a>.</p>
       </article>
-      <article class="card service reveal">
-        <h3>Fasadmålning i Västerås</h3>
-        <p>Utvändig målning av träfasader med rengöring, skrapning och rätt uppbyggnad för ytan.</p>
-        <div class="buttons"><a class="btn btn-primary" href="fasadmalning-vasteras/">Läs om fasadmålning</a></div>
-      </article>
-      <article class="card service reveal">
-        <h3>Rödfärgning i Västerås</h3>
-        <p>Rödfärgning av träfasader, ekonomibyggnader och andra större ytor där ett effektivt arbetssätt är viktigt.</p>
-        <div class="buttons"><a class="btn btn-primary" href="rodfargning-vasteras/">Läs om rödfärgning</a></div>
+      <article class="text">
+        <p class="eyebrow">Så går det till</p>
+        <h2>Från bilder till offert</h2>
+        <ol class="bullets">
+          <li>Du beskriver jobbet och helst vilka ytor som ska målas.</li>
+          <li>Jag bedömer omfattningen och föreslår ett platsbesök om bilderna inte räcker.</li>
+          <li>Vi kommer överens om vad som ska ingå och när det kan göras, innan arbetet bokas.</li>
+        </ol>
+        <p>Priset påverkas bland annat av ytan, hur mycket som behöver spacklas och slipas, och om tak eller snickerier ska ingå.</p>
       </article>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="container split">
-    <article class="text reveal">
-      <span class="eyebrow">Förarbete först</span>
-      <h2>Det som syns sist börjar med det som görs först.</h2>
-      <p>En målad yta blir inte bättre än underlaget. Därför börjar jobbet med att bedöma ytan och göra det förarbete som faktiskt behövs – till exempel täckning, rengöring, skrapning, spackling och slipning beroende på projekt.</p>
-      <p>Det betyder inte att varje jobb ska göras större än nödvändigt. Målet är att välja rätt nivå på förarbetet så att du får ett bra resultat utan onödiga moment.</p>
-    </article>
-    <article class="text reveal">
-      <span class="eyebrow">Så går det till</span>
-      <h2>Från första bild till färdig yta.</h2>
-      <ul class="bullets">
-        <li>Du beskriver jobbet och skickar gärna bilder.</li>
-        <li>Vi går igenom omfattning, underlag och önskat resultat.</li>
-        <li>Du får ett tydligt upplägg för arbetet.</li>
-        <li>Arbetet utförs med ordning, skydd av omgivningen och fokus på finish.</li>
-      </ul>
-      <div class="buttons"><a class="btn btn-secondary" href="../referenser.html">Se referenser</a></div>
-    </article>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="section-head reveal">
-      <div><span class="eyebrow">Vanliga frågor</span><h2>Måleri i Västerås – korta svar.</h2></div>
-    </div>
-    <div class="grid grid-3">
-      <article class="card reveal"><h3>Tar du privatkunder?</h3><p>Ja. Måleri erbjuds både till privatpersoner och företag.</p></article>
-      <article class="card reveal"><h3>Går det att få offert från bilder?</h3><p>Bilder och ungefärliga mått är en bra start. För vissa jobb behövs ett platsbesök innan omfattningen kan bedömas säkert.</p></article>
-      <article class="card reveal"><h3>Vilket område täcker du?</h3><p>SweForms utgår från Västerås och tar uppdrag i Mälardalen. Resväg och projektets omfattning bedöms från fall till fall.</p></article>
-    </div>
-  </div>
-</section>
+  </section>
 </main>
 <footer class="footer">
   <div class="container">
     <div class="footer-top reveal">
-      <div class="footer-col"><div class="brand-mark"><img src="../images/sweforms-logo.svg" alt="SweForms" width="174" /></div><p style="margin-top:14px;max-width:34ch;">Måleri i Västerås samt avjämning och golvteknisk rådgivning för företag.</p></div>
+      <div class="footer-col"><div class="brand-mark"><img src="../images/sweforms-logo.svg" alt="SweForms" width="174" /></div><p style="margin-top:14px;max-width:34ch;">Måleri i Västerås och Mälardalen. Läs också om avjämning och golvteknik under Bygg.</p></div>
       <div class="footer-col"><h4>Måleri</h4><div class="footer-links"><a href="./">Måleri i Västerås</a><a href="inomhusmalning-vasteras/">Invändig målning</a><a href="fasadmalning-vasteras/">Fasadmålning</a><a href="rodfargning-vasteras/">Rödfärgning</a></div></div>
       <div class="footer-col"><h4>Kontakt</h4><div class="footer-links"><a href="mailto:kontakt@sweforms.se">kontakt@sweforms.se</a><a href="tel:+46738224040">073-822 40 40</a><a href="../offert.html">Be om offert</a></div></div>
     </div>
