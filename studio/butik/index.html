@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Butik med lampskärmar och inredning | SweForms Studio</title>
-  <meta name="description" content="Utforska SweForms Studios 3D-printade lampskärmar Midvinternatt, Skogssjö och Sommaräng. Svensk formgivning med motiv som kommer till liv när lampan tänds.">
+  <title>Butik – svensk design, belysning och pussel | SweForms Studio</title>
+  <meta name="description" content="Upptäck svensk 3D-printad design från SweForms Studio: belysning, pussel och mysterier samt smarta vardagsprodukter under utveckling.">
   <meta name="theme-color" content="#faf9f6">
   <link rel="canonical" href="https://sweforms.se/studio/butik/">
-  <meta property="og:title" content="Butik med lampskärmar och inredning | SweForms Studio">
-  <meta property="og:description" content="Lampskärmar med naturmotiv och ljus från SweForms Studio. Upptäck Midvinternatt, Skogssjö och Sommaräng.">
+  <meta property="og:title" content="Butik – svensk design, belysning och pussel | SweForms Studio">
+  <meta property="og:description" content="Formgivning med egen karaktär: belysning, pussel och smarta vardagsprodukter. Utforska SweForms Studio.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sv_SE">
   <meta property="og:url" content="https://sweforms.se/studio/butik/">
@@ -38,10 +38,58 @@
   <script defer src="/varukorg.js?v=live-20261125b"></script>
   <link rel="stylesheet" href="/butik.css?v=trygghet-1">
   <style>
-    @media (max-width: 720px) {
-      .shop-home-hero-photo { min-height: 0; }
-      .shop-home-hero-photo picture { display: block; }
-      .shop-home-hero-photo img { display: block; position: static; width: 100%; height: auto; }
+    /* Butikens tre huvudingångar. Inga ändringar i kassa eller lagerlogik. */
+    .shop-collection-intro { background:#eee8df; padding:clamp(28px,4vw,48px) 0 clamp(30px,5vw,58px); }
+    .shop-collection-intro .shop-home-eyebrow { margin-bottom:10px; }
+    .shop-collection-intro h1 { font-size:clamp(34px,4vw,57px); max-width:22ch; margin:0 0 12px; line-height:1.13; }
+    .shop-collection-intro .intro-copy { font-size:clamp(15px,1.8vw,18px); max-width:63ch; margin:0 0 24px; }
+    .collection-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,2vw,24px); }
+    .collection-card { display:flex; flex-direction:column; min-width:0; border:1px solid #dcd5c7; background:#fffdf8; text-decoration:none; overflow:hidden; }
+    .collection-card:hover { border-color:#344d40; }
+    .collection-card:focus-visible { outline:3px solid #344d40; outline-offset:3px; }
+    .collection-card-media { position:relative; display:block; aspect-ratio:1.65; overflow:hidden; margin:0; background:#dedbd2; }
+    .collection-card-media img { width:100%; height:100%; object-fit:cover; }
+    .collection-card-media.nordvalv img { object-fit:contain; background:#d8d9d4; }
+    .collection-card-media.soon { display:grid; place-items:center; background:#dedfd5; color:#526b59; }
+    .collection-card-media.soon svg { width:44%; max-width:126px; height:auto; fill:none; stroke:currentColor; stroke-width:1.3; }
+    .collection-card-copy { display:flex; flex:1; flex-direction:column; padding:clamp(12px,2.1vw,22px); }
+    .collection-card-copy h2 { font-size:clamp(19px,2.1vw,29px); line-height:1.2; margin:0 0 7px; }
+    .collection-card-copy p { margin:0 0 11px; font-size:clamp(12px,1.2vw,15px); line-height:1.5; color:#515d52; }
+    .collection-card-copy .collection-link { margin-top:auto; font-size:14px; font-weight:700; color:#344d40; }
+    .collection-badge { display:inline-block; padding:4px 8px; margin:0 0 10px; border:1px solid #b9c9b8; color:#344d40; background:#eff2e9; font-size:11px; font-weight:700; align-self:flex-start; letter-spacing:.03em; }
+    .collection-badge.is-live { color:#344d40; background:#e9ede3; }
+    .collection-badge.is-soon { color:#564832; background:#f4e8d1; border-color:#dbcba7; }
+    .visualisation-label { position:absolute; bottom:0; right:0; padding:3px 7px; font-size:11px; color:#343a35; background:#fffdf8; }
+    .shop-category { scroll-margin-block-start:18px; }
+    .shop-category-subnav { display:flex; flex-wrap:wrap; gap:9px 15px; margin:4px 0 24px; }
+    .shop-category-subnav a { font-size:14px; text-underline-offset:3px; font-weight:600; }
+    .shop-category-block { padding-block:clamp(35px,5vw,64px); border-top:1px solid #ded5c6; }
+    .shop-category-block h2 { margin:0 0 14px; font-size:clamp(28px,3vw,40px); }
+    .shop-category-block .shop-home-eyebrow { margin-bottom:8px; }
+    .preview-feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; background:#fffdf8; border:1px solid #ded5c6; }
+    .preview-feature figure { margin:0; padding:clamp(15px,3vw,30px); background:#dedfd5; }
+    .preview-feature figure img { width:100%; height:auto; }
+    .preview-feature figcaption { font-size:12px; text-align:center; color:#4d554c; padding-top:7px; }
+    .preview-feature-copy { padding:clamp(22px,4vw,44px); }
+    .preview-feature-copy h3 { font-size:clamp(25px,3vw,38px); margin:0 0 10px; }
+    .preview-feature-copy p { margin:0 0 12px; }
+    .preview-feature-copy .preview-price { font-size:17px; font-weight:700; }
+    .preview-feature .soon-button { display:inline-block; width:auto; padding:12px 20px; border:1px solid #c7c9c0; background:#e7e8e2; color:#4b544d; font-weight:700; min-height:44px; cursor:not-allowed; border-radius:3px; }
+    .shop-category-empty { padding:clamp(20px,4vw,34px); border:1px dashed #c4c6b8; background:#f0ece4; }
+    .shop-category-empty p { max-width:65ch; margin:0 0 14px; }
+    @media(max-width:620px) {
+      .collection-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .collection-card:nth-child(3) { grid-column:1/-1; display:grid; grid-template-columns:2fr 3fr; align-items:stretch; }
+      .collection-card:nth-child(3) .collection-card-media { aspect-ratio:auto; min-height:120px; }
+      .collection-card-media { aspect-ratio:1.25; }
+      .collection-card-copy { padding:12px; }
+      .preview-feature { grid-template-columns:1fr; }
+      .shop-collection-intro .intro-copy { margin-bottom:20px; }
+    }
+    @media(max-width:360px) {
+      .collection-grid { grid-template-columns:1fr; }
+      .collection-card:nth-child(3) { grid-column:auto; display:flex; }
+      .collection-card-media { aspect-ratio:1.75; }
     }
   </style>
 </head>
@@ -55,9 +103,9 @@
       </a>
       <nav aria-label="Huvudmeny">
         <a href="/studio/butik/" aria-current="page">Butik</a>
-        <a href="/studio/butik/lampskarmar/">Lampskärmar</a>
-        <a href="/studio/butik/betongprodukter/">Betongprodukter</a>
-        <a href="/studio/butik/ljus/">Ljus</a>
+        <a href="#belysning">Belysning</a>
+        <a href="#pussel-mysterier">Pussel &amp; mysterier</a>
+        <a href="#smarta-vardagsprodukter">Smarta vardagsprodukter</a>
         <a href="/studio/kundservice/">Kundservice</a>
       </nav>
     </div>
@@ -72,36 +120,65 @@
     </div>
   </aside>
   <main id="main">
-    <section class="shop-home-hero" aria-labelledby="shop-title">
-      <div class="wrap shop-home-hero-inner">
-        <div class="shop-home-hero-copy">
-          <p class="shop-home-eyebrow">SweForms Studio · Formgivet i Sverige</p>
-          <h1 id="shop-title">Ljus med en egen berättelse.</h1>
-          <p>Upptäck våra 3D-printade lampskärmar, inspirerade av sommarängar, stilla skogar och nordiska vinternätter. Varje motiv får nytt liv när lampan tänds.</p>
-          <a class="button" href="#produkter">Se våra lampskärmar <span aria-hidden="true">↓</span></a>
+    <section class="shop-collection-intro" aria-labelledby="shop-title">
+      <div class="wrap">
+        <p class="shop-home-eyebrow">SweForms Studio · Formgivet i Sverige</p>
+        <h1 id="shop-title">Design som väcker nyfikenhet.</h1>
+        <p class="intro-copy">Utforska småskaligt formgiven belysning, kluriga mysterier och smarta produkter för vardagen. Skapade med omsorg om form, funktion och detaljer.</p>
+        <div class="collection-grid" role="navigation" aria-label="Butikens produktkategorier">
+          <a class="collection-card" href="#belysning">
+            <div class="collection-card-media">
+              <img src="../../images/midvinternatt-foto-vinkel.jpg" width="1152" height="1536" alt="Tänd Midvinternatt-lampskärm på mässingsfärgad lampfot" style="object-position:center 42%" fetchpriority="high">
+            </div>
+            <div class="collection-card-copy">
+              <span class="collection-badge is-live">I butiken</span>
+              <h2>Belysning</h2>
+              <p>Lampskärmar med nordiska motiv och ljus som förändrar rummet.</p>
+              <span class="collection-link">Utforska <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="collection-card" href="#pussel-mysterier">
+            <div class="collection-card-media nordvalv">
+              <img src="../../images/nordvalv-v2-designvisualisering.jpg" width="1000" height="843" alt="Designvisualisering av Nordvalv, en mörk åttakantig mysterielåda med gröna detaljer" decoding="async">
+              <span class="visualisation-label">Designvisualisering</span>
+            </div>
+            <div class="collection-card-copy">
+              <span class="collection-badge is-soon">Kommer snart</span>
+              <h2>Pussel &amp; mysterier</h2>
+              <p>Nordvalv. En mekanisk gåta som vi just nu utvecklar och testar.</p>
+              <span class="collection-link">Upptäck <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="collection-card" href="#smarta-vardagsprodukter">
+            <div class="collection-card-media soon">
+              <svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><rect x="11" y="12" width="36" height="66" rx="3"/><rect x="57" y="12" width="52" height="28" rx="3"/><rect x="57" y="50" width="52" height="28" rx="3"/><path d="M22 30h14M22 42h14M22 54h14M72 26h22M72 64h22"/></svg>
+            </div>
+            <div class="collection-card-copy">
+              <span class="collection-badge is-soon">Kommer snart</span>
+              <h2>Smarta vardagsprodukter</h2>
+              <p>Genomtänkta lösningar som förenklar små saker i vardagen.</p>
+              <span class="collection-link">Upptäck kategorin <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
         </div>
-        <figure class="shop-home-hero-photo">
-          <picture>
-            <source media="(max-width: 720px)" srcset="../../images/midvinternatt-foto-helbild.jpg">
-            <img src="../../images/midvinternatt-foto-vinkel.jpg" width="1152" height="1536" alt="Tänd Midvinternatt-lampskärm på en mässingsfärgad lampfot" style="object-position: center 42%" fetchpriority="high">
-          </picture>
-        </figure>
       </div>
     </section>
 
     <div class="shop-home-benefits" aria-label="Om våra produkter">
       <div class="wrap">
         <span>Formgivna och 3D-printade i Sverige</span>
-        <span>E27-fäste med E14-adapter som ingår</span>
-        <span>Småskaligt tillverkade lampskärmar</span>
+        <span>Småskalig tillverkning med omsorg</span>
+        <span>Egen formgivning och personlig service</span>
       </div>
     </div>
 
     <section class="shop-catalog shop-home-products wrap" id="produkter" aria-labelledby="products-title">
-      <div class="shop-catalog-heading">
-        <h2 id="products-title">Våra lampskärmar</h2>
-        <a class="text-link" href="lampskarmar/">Se hela kollektionen</a>
+      <div class="shop-catalog-heading shop-category" id="belysning">
+        <h2 id="products-title">Belysning</h2>
+        <a class="text-link" href="lampskarmar/">Se alla lampskärmar</a>
       </div>
+      <p>Våra lampskärmar med E27-fäste och medföljande E14-adapter.</p>
+      <div class="shop-category-subnav" aria-label="Belysningskategorier"><a href="lampskarmar/">Lampskärmar</a><a href="ljus/">Ljus · under utveckling</a></div>
       <div class="shop-grid">
         <article class="shop-product" aria-labelledby="home-midvinternatt">
           <a class="shop-product-photo" href="midvinternatt/" aria-label="Se Midvinternatt">
@@ -144,6 +221,35 @@
         </article>
       </div>
 
+      <section class="shop-category-block shop-category" id="pussel-mysterier" aria-labelledby="puzzle-title">
+        <p class="shop-home-eyebrow">Ny kategori · Under utveckling</p>
+        <h2 id="puzzle-title">Pussel &amp; mysterier</h2>
+        <article class="preview-feature" aria-labelledby="nordvalv-title">
+          <figure>
+            <img src="../../images/nordvalv-v2-designvisualisering.jpg" width="1000" height="843" alt="3D-rendering av den planerade Nordvalv-lådan med sifferhjul och reglage" loading="lazy">
+            <figcaption>Designvisualisering, inte produktfoto. Färg och finish kan avvika.</figcaption>
+          </figure>
+          <div class="preview-feature-copy">
+            <span class="collection-badge is-soon">Kommer snart</span>
+            <h3 id="nordvalv-title">Nordvalv</h3>
+            <p>En mekanisk mysterielåda under utveckling, med sifferhjul, reglage och ledtrådar. Tanken är att du ska lösa gåtan och hitta vägen in.</p>
+            <p class="preview-price">Planerat pris: 799 kr inkl. moms</p>
+            <p id="nordvalv-availability">Första exemplaret tillverkas och testas. Inga exemplar finns till försäljning ännu.</p>
+            <button type="button" class="soon-button" disabled aria-describedby="nordvalv-availability">Kommer snart</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="shop-category-block shop-category" id="smarta-vardagsprodukter" aria-labelledby="everyday-title">
+        <p class="shop-home-eyebrow">Ny kategori · Under utveckling</p>
+        <h2 id="everyday-title">Smarta vardagsprodukter</h2>
+        <div class="shop-category-empty">
+          <span class="collection-badge is-soon">Kommer snart</span>
+          <p>Här kommer produkter med praktisk funktion och genomtänkt form, när de är färdigutvecklade. Inga produkter finns till försäljning i kategorin ännu.</p>
+          <a class="text-link" href="betongprodukter/">Utforska också våra kommande betongprodukter</a>
+        </div>
+      </section>
+
       <section class="shop-payment" id="betalning" aria-labelledby="payment-heading">
         <div class="shop-payment-heading">
           <div>
@@ -171,9 +277,9 @@
 
     <section class="wrap shop-maker" id="mot-kent" aria-labelledby="maker-title">
       <img class="shop-maker-portrait" src="/images/kent-portrait.png" alt="Kent, grundaren av SweForms" loading="lazy">
-      <div><p class="shop-home-eyebrow">Möt personen bakom SweForms</p><h2 id="maker-title">Välkommen till min lilla designstudio!</h2><p>Jag heter Kent och är grundaren av SweForms Studio. Här formger och tillverkar jag inredningsprodukter i liten skala, med omsorg om form, funktion och detaljer.</p><p>När du köper mina lampskärmar handlar du direkt från mig, utan mellanhänder. Har du frågor före eller efter ditt köp är du alltid välkommen att höra av dig.</p><p class="shop-signature">Varmt välkommen!<br>– Kent, SweForms Studio</p><div class="shop-person-links"><a href="mailto:kontakt@sweforms.se">Mejla mig</a><a href="tel:+46738224040">Ring 073-822 40 40</a></div></div>
+      <div><p class="shop-home-eyebrow">Möt personen bakom SweForms</p><h2 id="maker-title">Välkommen till min lilla designstudio!</h2><p>Jag heter Kent och är grundaren av SweForms Studio. Här formger och tillverkar jag inredningsprodukter i liten skala, med omsorg om form, funktion och detaljer.</p><p>När du handlar i min butik köper du direkt från mig, utan mellanhänder. Har du frågor före eller efter ditt köp är du alltid välkommen att höra av dig.</p><p class="shop-signature">Varmt välkommen!<br>– Kent, SweForms Studio</p><div class="shop-person-links"><a href="mailto:kontakt@sweforms.se">Mejla mig</a><a href="tel:+46738224040">Ring 073-822 40 40</a></div></div>
     </section>
-    <section class="wrap shop-process" aria-labelledby="process-title"><p class="shop-home-eyebrow">Bakom kulisserna</p><h2 id="process-title">Från idé till ditt hem</h2><div class="shop-process-grid"><article><span aria-hidden="true">01</span><h3>Formgivning &amp; tillverkning</h3><p>Jag tar fram motiven och 3D-printar lampskärmarna i min egen studio.</p></article><article><span aria-hidden="true">02</span><h3>Kontroll av detaljerna</h3><p>Jag kontrollerar varje lampskärm innan den lämnar studion.</p></article><article><span aria-hidden="true">03</span><h3>Omsorgsfull paketering</h3><p>Jag packar din produkt med omsorg inför leveransen. Du kan alltid höra av dig om något inte blev som du tänkt dig.</p></article></div></section>
+    <section class="wrap shop-process" aria-labelledby="process-title"><p class="shop-home-eyebrow">Bakom kulisserna</p><h2 id="process-title">Från idé till ditt hem</h2><div class="shop-process-grid"><article><span aria-hidden="true">01</span><h3>Formgivning &amp; tillverkning</h3><p>Jag formger och tillverkar mina 3D-printade produkter i min egen studio.</p></article><article><span aria-hidden="true">02</span><h3>Kontroll av detaljerna</h3><p>Jag kontrollerar varje produkt innan den lämnar studion.</p></article><article><span aria-hidden="true">03</span><h3>Omsorgsfull paketering</h3><p>Jag packar din produkt med omsorg inför leveransen. Du kan alltid höra av dig om något inte blev som du tänkt dig.</p></article></div></section>
     <div class="shop-home-help wrap">
       <p>Frågor om fästen, leveranser eller våra produkter?</p>
       <a href="/studio/kundservice/">Besök kundservice <span aria-hidden="true">→</span></a>
@@ -191,6 +297,9 @@
       <div>
         <h2>Sortiment</h2>
         <a href="/studio/butik/">Alla kategorier</a>
+        <a href="#belysning">Belysning</a>
+        <a href="#pussel-mysterier">Pussel &amp; mysterier</a>
+        <a href="#smarta-vardagsprodukter">Smarta vardagsprodukter</a>
         <a href="/studio/butik/lampskarmar/">Lampskärmar</a>
         <a href="/studio/butik/betongprodukter/">Betongprodukter</a>
         <a href="/studio/butik/ljus/">Ljus</a>
